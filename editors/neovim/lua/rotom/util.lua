@@ -1,7 +1,7 @@
 local M = {}
 
 M.TREE_SITTER_REPO = 'https://github.com/KalaayPT/tree-sitter-rotom'
-M.TREE_SITTER_REV = '129e909ffaf0a6fbc91738c629f717bf84113f7f'
+M.TREE_SITTER_REV = 'aaf6b631378f763790b294b45b3e2302a28d52e1'
 
 function M.is_archive_json(path)
   if not path:match('%.json$') then

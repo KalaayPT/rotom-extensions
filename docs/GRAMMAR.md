@@ -43,6 +43,10 @@ script Main #1:
     Message 1
     End
 
+// Several slots; constants work too
+script Battle #[5, 10-15, 20-MAX_TRAINERS]:
+    End
+
 // Private label
 Helper:
     Message 2
@@ -50,8 +54,8 @@ Helper:
 
 // Action (movement block)
 action WalkAway:
-    WalkDown 3
-    FaceDown
+    WalkNormalSouth 3
+    FaceSouth
 EndMovement
 ```
 
@@ -85,9 +89,26 @@ match VAR_RESULT with
 endmatch
 ```
 
+## Menus
+
+```rotom
+Menu(
+    "Talk" -> Talk,
+    ("Leave", "Are you sure?") -> Leave,
+)
+    .prompt("What now?")
+    .cancel(Leave)
+```
+
+`MenuGlobal` works the same, with texts from the game's global menu archive.
+
 ## Expressions
 
 - Arithmetic: `1 + 2 * 3`
 - Comparison: `==`, `!=`, `<`, `>`, `<=`, `>=`
 - Logical: `&&`/`and`, `||`/`or`, `!`/`not`
 - Calls: `CheckPlayerOnBike()`, `AddItem(ITEM_POTION, 5)`
+- Calls with a chosen result variable: `GetPlayerStarterSpecies().into(0x8004)`
+- Texts: `"Hello!"`, `format("A long text")`
+- Inline actions: `action(WalkFastEast 2)`, or one movement per line
+- Scripts in another file: `CommonScripts::44`
